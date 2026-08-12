@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/GeminiLauncher/GeminiLauncher.csproj" />
+  <Project Path="tests/GeminiLauncher.Tests/GeminiLauncher.Tests.csproj" />
+</Solution>

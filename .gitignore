@@ -1,0 +1,24 @@
+.dotnet-cli/
+.tools/
+.vs/
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+
+# Local publish/install outputs
+/GeminiLauncher.exe
+*.msi
+*.wixpdb
+
+# Per-developer IDE state
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs, dumps, and signing material
+*.log
+*.dmp
+*.pfx
+*.snk

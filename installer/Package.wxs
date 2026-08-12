@@ -1,0 +1,40 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Gemini Launcher"
+           Manufacturer="Gemini Launcher"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="7AAFD0B4-928E-4EFC-AB7C-08F1D11A4BC4"
+           Language="1033"
+           Scope="perMachine"
+           InstallerVersion="500">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Gemini Launcher is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="ProductIcon.ico" SourceFile="$(var.SourceRoot)\src\GeminiLauncher\Assets\GeminiLauncher.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ProductIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Gemini Launcher">
+        <Component Id="ApplicationFiles" Guid="*" Bitness="always64">
+          <File Id="GeminiLauncherExecutable"
+                Source="$(var.SourceRoot)\GeminiLauncher.exe"
+                Name="GeminiLauncher.exe"
+                KeyPath="yes">
+            <Shortcut Id="StartMenuShortcutEntry"
+                      Directory="ProgramMenuFolder"
+                      Name="Gemini Launcher"
+                      Description="Launch Gemini CLI in a selected workspace"
+                      Advertise="yes"
+                      Icon="ProductIcon.ico"
+                      IconIndex="0"
+                      WorkingDirectory="INSTALLFOLDER" />
+          </File>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Gemini Launcher" Level="1">
+      <ComponentRef Id="ApplicationFiles" />
+    </Feature>
+  </Package>
+</Wix>
